@@ -31,7 +31,7 @@ public class MyGame : ChronoGame
 ```
 
 Now you just need to run the game in your main method:
-```
+```c#
 public class Program {
    public static void Main (string[] args) {
       var game = new MyGame ();
