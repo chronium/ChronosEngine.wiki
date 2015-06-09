@@ -1,33 +1,52 @@
 # Tutorial 1 - Showing a window.
 
+In this tutorial you'll learn how to show a blank window.
+
+First, you'll need to derive a class from the `ChronoGame` class and  
+implement the abstract methods for drawing and updating:
 ```C#
-public class Tutorial1: ChronoGame {
-	public Tutorial1() : base("Tutorial 1 - First window") { }
+public class MyGame : ChronoGame
+{
+   // Constructor
+   public MyGame () : base (title: "My awesome game") {
+      // Nothing here right now
+   }
 
-	public override void OnLoad(EventArgs e) {
-		base.OnLoad(e);
-	}
+   public override void OnLoad (EventArgs e) {
+      
+      // You can load your assets here
+      base.OnLoad (e);
+   }
+   
+   public override void OnRenderFrame (FrameEventArgs e) {
 
-	public override void OnRenderFrame(FrameEventArgs e) {
-		this.Clear();
-		this.SwapBuffers();
-	}
+      // Clear the screen
+      this.Clear ();
+      
+      // Swap the front and the back buffer to present
+      // the changes to the viewer
+      this.SwapBuffers ();
+   }
 }
 ```
 
-This will create a window with the resolution of 800x600 and the title of "Tutorial 1 - First window".
-In the `OnLoad` function we need to call the base function, it will set the frame up for drawing.
-To clear the window and redraw it, we need to call `this.Clear();`, `this.SwapBuffers();` inside the `OnRenderFrame` function.
-
-These are the basics for creating a simple window.
-
-Now, displaying the window. To do that, in your main function you need to make a new instance of the game class and call the `Run()` function.
-
-Example:
-```c#
-class Program {
-	static void Main(string[] args) {
-		new Tutorial1().Run();
-	}
+Now you just need to run the game in your main method:
+```
+public class Program {
+   public static void Main (string[] args) {
+      var game = new MyGame ();
+      game.Run ();
+   }
 }
 ```
+
+Press F5 to run your code and see your first window show up!
+
+## A more in-depth explanation
+The constructor will create a window with a default resolution of 800x600 and the specified title.
+
+The `OnLoad` function is called once when your game starts.  
+You can load your assets here, and do more stuff that should be done before the game starts.
+
+The `OnRenderFrame` method gets called continuously.  
+`this.Clear ()` clears the buffer and `this.SwapBuffers ()` swaps the front buffer with the back buffer to present the changes to the screen.
