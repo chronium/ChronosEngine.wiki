@@ -13,9 +13,9 @@ public class MyGame : ChronoGame
    }
 
    public override void OnLoad (EventArgs e) {
+      base.OnLoad (e);
       
       // You can load your assets here
-      base.OnLoad (e);
    }
    
    public override void OnRenderFrame (FrameEventArgs e) {
